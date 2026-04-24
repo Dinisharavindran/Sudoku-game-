@@ -1,0 +1,31 @@
+name: mazeapp
+description: "A new Flutter project."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.5.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  confetti: ^0.7.0
+  shared_preferences: ^2.2.2
+  audioplayers: ^5.2.1   # ✅ FIXED (moved inside dependencies)
+
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+
+  # 🔊 ADD SOUND ASSETS
+  assets:
+    - assets/sounds/
+google_sign_in: ^6.2.1
