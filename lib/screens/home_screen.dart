@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'game_screen.dart';
 import 'profile_screen.dart';
+import 'learn_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   @override
@@ -45,6 +46,13 @@ class _HomeScreenState extends State<HomeScreen> {
       MaterialPageRoute(builder: (_) => ProfileScreen()),
     );
     loadUser();
+  }
+
+  void openLearn() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => LearnScreen()),
+    );
   }
 
   void openDailyChallenge() async {
@@ -149,19 +157,29 @@ class _HomeScreenState extends State<HomeScreen> {
                 children: [
 
                   Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        "Hi, $username!",
-                        style: TextStyle(
-                          fontSize: 22,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      Text("Ready to play Sudoku?")
-                    ],
-                  ),
+  crossAxisAlignment: CrossAxisAlignment.start,
+  children: [
+    Text(
+      "Hi, $username!",
+      style: TextStyle(
+        fontSize: 24,
+        fontWeight: FontWeight.bold,
+        color: Colors.blue.shade900,
+      ),
+    ),
 
+    SizedBox(height: 4),
+
+    Text(
+      "Ready to play Sudoku?",
+      style: TextStyle(
+        fontSize: 14,
+        color: Colors.blue.shade600,
+        fontWeight: FontWeight.w500,
+      ),
+    ),
+  ],
+),
                   GestureDetector(
                     onTap: openProfile,
                     child: CircleAvatar(
@@ -214,6 +232,54 @@ class _HomeScreenState extends State<HomeScreen> {
                     Icon(Icons.star,
                         color: Colors.white, size: 50)
                   ],
+                ),
+              ),
+            ),
+
+            SizedBox(height: 10),
+
+            // LEARN BANNER
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16),
+              child: GestureDetector(
+                onTap: openLearn,
+                child: Container(
+                  padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(color: Colors.blue.shade100),
+                  ),
+                  child: Row(
+                    children: [
+                      Container(
+                        padding: EdgeInsets.all(8),
+                        decoration: BoxDecoration(
+                          color: Colors.blue.shade50,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(Icons.school, color: Colors.blue, size: 20),
+                      ),
+                      SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text("New to Sudoku?",
+                                style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 14)),
+                            Text("Learn with 10 guided lessons",
+                                style: TextStyle(
+                                    color: Colors.grey.shade600,
+                                    fontSize: 12)),
+                          ],
+                        ),
+                      ),
+                      Icon(Icons.arrow_forward_ios,
+                          size: 14, color: Colors.blue),
+                    ],
+                  ),
                 ),
               ),
             ),
